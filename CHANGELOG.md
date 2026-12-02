@@ -12,6 +12,9 @@ Italian: [CHANGELOG_it.md](CHANGELOG_it.md).
   and it backs no `remember`; `remember` takes an identified household member's turn as evidence (`holder_told`, kept at
   once when trusted) and the latest person's turn decides whose it is; what a household member says about another one is
   kept at once (8.16).
+- **A question put in a turn and never answered no longer stops the others** (D55 F2b): unanswered 6 hours after it
+  was offered in a turn it is ignored (asked again a week later), instead of staying open to its end — two weeks during
+  which every other learning question to that person waited; one ignored and waiting for its second try holds none.
 
 ### Added
 - `remember {replaces}`: the id of the note a correction or an update replaces — retired instead of kept beside it

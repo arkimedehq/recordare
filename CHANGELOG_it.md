@@ -12,6 +12,10 @@ Riferimento inglese: [CHANGELOG.md](CHANGELOG.md).
   le sue note restano in sospeso e non fa da evidenza a `remember`; `remember` prende come evidenza il turno di un membro
   della casa identificato (`holder_told`, tenuta subito quando è fidato) e l'ultimo turno di una persona decide di chi
   è; quello che un membro della casa dice di un altro è tenuto subito (8.16).
+- **Una domanda fatta in un turno e mai risposta non ferma più le altre** (D55 F2b): senza risposta 6 ore dopo essere
+  stata offerta in un turno è ignorata (chiesta di nuovo una settimana dopo), invece di restare aperta fino alla scadenza —
+  due settimane in cui ogni altra domanda per imparare a quella persona aspettava; una ignorata in attesa del secondo
+  tentativo non ne trattiene nessuna.
 
 ### Aggiunto
 - `remember {replaces}`: l'id della nota che una correzione o un aggiornamento sostituisce — ritirata invece di restarle
