@@ -259,7 +259,10 @@ volta — un'abitudine, una preferenza, il profilo, una relazione, vecchia di al
 chi potrebbe sapere: "Ho capito questo: Giada va a nuoto il mercoledì. È così, o c'è altro?" (`confirm` in ogni lingua;
 in balanced e full la formula il modello). Dopo le lacune. Una domanda per imparare — una domanda su qualcuno, una lacuna, una conferma — va a ogni persona una
 alla volta e al massimo una ogni 20 ore, di qualsiasi tipo (un bambino che risponde una volta al giorno non riceve due
-domande in una sera). Le versioni di una nota contano come una: una deduzione che il passaggio delle abitudini riscrive
+domande in una sera). Una domanda fatta in un turno e senza risposta entro 6 ore è ignorata allora (chiesta di nuovo una
+settimana dopo), non lasciata aperta fino alla scadenza; ignorata e in attesa del secondo tentativo, non trattiene più le
+altre domande alla persona (Kinox, 2026-11-23: un "chi è X?", sentito da un altro e mai risposto, le ha trattenute
+tutte per due settimane). Le versioni di una nota contano come una: una deduzione che il passaggio delle abitudini riscrive
 ogni notte è vecchia quanto la sua prima versione, e una conferma chiesta su una versione vale per le successive. Mai una
 nota imparata dalla risposta a una domanda della memoria, o una privata. I
 fatti solo negli episodi, o mai detti ad alta voce, non si raggiungono così.

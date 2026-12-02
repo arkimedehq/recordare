@@ -248,6 +248,9 @@ preference, their profile, a relation, at least a day old — is asked about onc
 Giada goes swimming on Wednesdays. Is that right, or is there more?" (`confirm` in every language; worded by the model in
 balanced and full). After the gaps. A learning question — a question about someone, a gap, a confirmation — goes to each person one at a
 time and at most once in 20 hours, whatever its kind (a child who answers once a day is not asked twice in an evening).
+One question put in a turn and not answered within 6 hours is ignored then (asked again a week later), not left open
+to its end; ignored and waiting for that second try, it no longer holds the person's other questions (Kinox, 2026-11-23:
+one "who is X?", heard by someone else and never answered, held them all for two weeks).
 A note's versions count as one: a guess the patterns pass rewrites every night is as old as its first version, and a
 confirmation asked about any version covers the later ones. Never a note learnt from an answer to the memory's own
 question, or a private one. Facts

@@ -130,6 +130,13 @@ const LEARN_GAP_HOURS = 20;
 const LEARN_GAP_HOURS_YOUNG = 8;
 /** 8.16 F3: a failed step of a procedure is asked about within this many days of the run. */
 const STEP_ASK_DAYS = 7;
+/**
+ * A question put in a turn (offered there) that no answer has closed after this many hours is ignored — not kept open to
+ * its end (two weeks), where it held every other learning question to that person (Kinox, 2026-11-23 → 12-07: one
+ * "who is X?" heard by someone else, never answered, stopped them all). By then the extraction of that conversation has
+ * run (it closes the intent of an answered question), the idle trigger being minutes.
+ */
+const TURN_ASK_HOURS = 6;
 /** Below this worth (the model's, balanced and full) an initiative is not said — and its intent is dropped, not postponed. */
 const WORTH_FLOOR = 0.3;
 
@@ -572,12 +579,13 @@ export class InitiativeService {
   /**
    * Learning questions (a question of mine about someone, a gap, a confirmation) go one at a time to each person and at
    * most one a day (D55 F2b confirm1: a child who answers once a day was asked twice in an evening once the first was
-   * answered): busy while one is open, or one was given in the last LEARN_GAP_HOURS.
+   * answered): busy while one is open, or one was given in the last LEARN_GAP_HOURS. One ignored and waiting for its
+   * second try (`reconsider_at` ahead) is not open: the others go on meanwhile.
    */
   private async learningBusy(memoryId: string, forId: string | null, now: Date, gap = LEARN_GAP_HOURS): Promise<boolean> {
     const [busy] = await this.db.query(
       `SELECT 1 FROM intents t WHERE t.memory_id = $1 AND t.kind IN ('own', 'who', 'confirm', 'check', 'step') AND t.for_person_id IS NOT DISTINCT FROM $2
-         AND (t.status IN ('armed', 'fired') OR EXISTS (SELECT 1 FROM initiatives i WHERE i.intent_id = t.id
+         AND (t.status = 'fired' OR (t.status = 'armed' AND (t.reconsider_at IS NULL OR t.reconsider_at <= $3)) OR EXISTS (SELECT 1 FROM initiatives i WHERE i.intent_id = t.id
            AND i.status NOT IN ('failed', 'expired') AND i.due_at > $3::timestamptz - make_interval(hours => $4)))
        LIMIT 1`, [memoryId, forId, now, gap]);
     return !!busy;
@@ -860,7 +868,8 @@ export class InitiativeService {
    * Offered or pending initiatives whose intent moved on (D55, no LLM call): done in a conversation (the extraction saw
    * the reminder given, the plan's outcome told, the question answered) closes an offered one as said / asked / done and
    * a pending one as done (no longer needed); withdrawn closes it as declined. An offered one nobody followed up by its
-   * end is ignored (an ask is offered once more a week later) — or expired, for a reminder (moot after its day).
+   * end is ignored (an ask is offered once more a week later) — or expired, for a reminder (moot after its day). A
+   * question offered in a turn and still unanswered TURN_ASK_HOURS later is ignored then (the person had it in that turn).
    */
   private async settle(memoryId: string, now: Date): Promise<void> {
     const moved: Array<{ id: string; status: InitiativeStatus }> = await this.db.query(
@@ -873,6 +882,10 @@ export class InitiativeService {
     const lapsed: Array<{ id: string; kind: InitiativeKind }> = await this.db.query(
       `SELECT id, kind::text FROM initiatives WHERE memory_id = $1 AND status = 'offered' AND expires_at < $2`, [memoryId, now]);
     for (const l of lapsed) await this.outcome(memoryId, l.id, l.kind === 'say' ? 'expired' : 'ignored', now);
+    const unanswered: Array<{ id: string }> = await this.db.query(
+      `SELECT id FROM initiatives WHERE memory_id = $1 AND status = 'offered' AND kind = 'ask' AND channel = 'turn'
+         AND offered_at < $2::timestamptz - make_interval(hours => $3)`, [memoryId, now, TURN_ASK_HOURS]);
+    for (const u of unanswered) await this.outcome(memoryId, u.id, 'ignored', now, undefined, { channel: 'turn' });
   }
 
   /** Closes an initiative whose intent is already settled (no intent bookkeeping), and tells the clients. */
