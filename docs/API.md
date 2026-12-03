@@ -773,7 +773,8 @@ private or public again (§2) has its days written again.
 > - **`busy`.** It belongs to the presence it came on, whatever its channel or place: while any live presence of the
 >   person is busy (a `home` one too), nothing flexible reaches them — not the clock, not a presence impulse on any
 >   channel or place; a turn still does. A later impulse without `busy` does not clear it. Only these end it: `busy: false`
->   (on any channel or place: it ends every busy presence of theirs), `left: true`, or the busy presence's expiry. A timed
+>   (on any channel or place: it ends every busy presence of theirs), `left: true` (in that place, or
+>   anywhere without one), or the busy presence's expiry. A timed
 >   request or promise goes anyway.
 > - **An arrival held more than once.** An arrival held for `busy` or a conversation marks the new presence, and the
 >   next impulse in that place is again an arrival — held again while the reason holds, as many times as needed, as long

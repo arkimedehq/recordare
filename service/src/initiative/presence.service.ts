@@ -66,9 +66,13 @@ export class PresenceService {
     const people = resolved.flatMap((r) => (r.person ? [r.person] : []));
     const none: PresenceResult = { person: people[0] ?? null, people, initiative: null, askWho: null, opening: null };
     if (input.left) {
+      // Left a place: only the presence there ends (seen leaving the kitchen, still talking in the living room); left with
+      // no place (gone from home): every presence of theirs.
       for (const r of resolved) {
-        await this.db.query(`UPDATE presences SET expires_at = $3 WHERE memory_id = $1 AND person_id IS NOT DISTINCT FROM $2 AND expires_at > $3`,
-          [memoryId, r.person?.personId ?? null, now]);
+        await this.db.query(
+          `UPDATE presences SET expires_at = $3 WHERE memory_id = $1 AND person_id IS NOT DISTINCT FROM $2 AND expires_at > $3
+             AND ($4::text IS NULL OR place = $4)`,
+          [memoryId, r.person?.personId ?? null, now, input.place ?? null]);
       }
       return none;
     }

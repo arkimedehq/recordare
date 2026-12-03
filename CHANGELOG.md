@@ -15,6 +15,9 @@ Italian: [CHANGELOG_it.md](CHANGELOG_it.md).
 - **A question put in a turn and never answered no longer stops the others** (D55 F2b): unanswered 6 hours after it
   was offered in a turn it is ignored (asked again a week later), instead of staying open to its end — two weeks during
   which every other learning question to that person waited; one ignored and waiting for its second try holds none.
+- **Leaving one place ends only the presence there** (D55 §5c): a presence impulse `left: true` with a `place` ends that
+  place's presence of the person (or of someone), no longer every presence of theirs — seen leaving the kitchen, they
+  stay present in the living room; without a `place` it still ends them all.
 
 ### Added
 - `remember {replaces}`: the id of the note a correction or an update replaces — retired instead of kept beside it

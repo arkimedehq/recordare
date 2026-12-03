@@ -798,7 +798,8 @@ la persona; nessuna intestazione di conversazione, nessuna risoluzione della con
 > - **`busy`.** Appartiene alla presenza con cui è arrivato, qualunque canale o luogo: finché una presenza viva della
 >   persona è occupata (anche una `home`), non le arriva niente di flessibile — né dall'orologio, né da un impulso di
 >   presenza su qualsiasi canale o luogo; un turno sì. Un impulso successivo senza `busy` non lo toglie. Lo chiudono solo:
->   `busy: false` (su qualsiasi canale o luogo: chiude tutte le sue presenze occupate), `left: true`, o la scadenza della
+>   `busy: false` (su qualsiasi canale o luogo: chiude tutte le sue presenze occupate), `left: true` (in quel luogo, o
+>   ovunque senza), o la scadenza della
 >   presenza occupata. Una richiesta o promessa a orario parte comunque.
 > - **Un arrivo trattenuto più volte.** Un arrivo trattenuto per `busy` o per una conversazione segna la nuova presenza,
 >   e il prossimo impulso in quel luogo è di nuovo un arrivo — trattenuto di nuovo finché il motivo vale, tutte le volte

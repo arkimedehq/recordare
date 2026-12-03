@@ -244,6 +244,12 @@ describe('initiative delivery (D55): presence impulses, the in-turn channel, ide
     expect(left.body).toEqual({ person: { personId: eriona, name: 'Eriona' }, people: [{ personId: eriona, name: 'Eriona' }], initiative: null, askWho: null, opening: null });
     const [open] = await db.query(`SELECT count(*)::int AS n FROM presences WHERE person_id = $1 AND expires_at > $2`, [eriona, NOW]);
     expect(open.n).toBe(0);
+    // Left one place: only the presence there ends; the one in another room stays.
+    for (const place of ['cucina', 'soggiorno']) await presence('casa', { channel: 'camera', place, ttlSeconds: 600, person: { identity: { channel: 'voice', externalId: 'eriona-voiceprint' } } });
+    await presence('casa', { channel: 'camera', place: 'cucina', left: true, person: { identity: { channel: 'voice', externalId: 'eriona-voiceprint' } } });
+    expect((await db.query(`SELECT place FROM presences WHERE person_id = $1 AND expires_at > $2`, [eriona, NOW])).map((r: { place: string }) => r.place)).toEqual(['soggiorno']);
+    await presence('casa', { channel: 'camera', left: true, person: { identity: { channel: 'voice', externalId: 'eriona-voiceprint' } } });
+    expect((await db.query(`SELECT count(*)::int AS n FROM presences WHERE person_id = $1 AND expires_at > $2`, [eriona, NOW]))[0].n).toBe(0);
     const holder = await presence('marco', { channel: 'panel' });
     expect(holder.body.person).toEqual({ personId: marco, name: 'Marco' });
   });

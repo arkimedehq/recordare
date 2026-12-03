@@ -281,7 +281,8 @@ sa (`contradiction`), un passo di una procedura fallito (`failedStep`), una cono
 - **Impulso di presenza** `POST api/v1/presence {user?, person: {ref | personId}, channel: voice | camera | chat | panel,
   confidence: 0–1, ttlSeconds, place?}` (scope `ingest`): Recordare lo registra (una presenza di breve durata, un
   avvistamento nella memoria quando serve) e **risponde subito** con l'iniziativa da consegnare adesso, se è il momento —
-  così l'agente parla senza aspettare un webhook; altrimenti `{initiative: null}`. Un impulso "uscito" la chiude.
+  così l'agente parla senza aspettare un webhook; altrimenti `{initiative: null}`. Un impulso "uscito" la chiude: con un `place`,
+  solo la presenza in quel luogo (visto uscire dalla cucina, ancora in soggiorno); senza, tutte le sue presenze.
 - **Canali** dichiarati per client (§5), API admin e console.
 - **L'iniziativa** riceve `timing: timed | flexible`, `window: {notBefore, notAfter}`, `channel` (scelto),
   `identity: {required: medium | high}`, `source: {conversation, messageIds}` (gli id del client dei messaggi da cui è
