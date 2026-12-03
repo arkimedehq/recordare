@@ -270,7 +270,8 @@ asks up to twice a day per person.
 - **Presence impulse** `POST api/v1/presence {user?, person: {ref | personId}, channel: voice | camera | chat | panel,
   confidence: 0–1, ttlSeconds, place?}` (scope `ingest`): Recordare records it (a short-lived presence, a sighting in
   the memory when wanted) and **answers at once** with the initiative to deliver now, if this is the moment — so the
-  agent speaks without waiting for a webhook; `{initiative: null}` otherwise. A "left" impulse ends it.
+  agent speaks without waiting for a webhook; `{initiative: null}` otherwise. A "left" impulse ends it: with a `place`,
+  only the presence there (seen leaving the kitchen, still in the living room); without one, every presence of theirs.
 - **Channels** declared per client (§5), admin API and console.
 - **The initiative** gains `timing: timed | flexible`, `window: {notBefore, notAfter}`, `channel` (chosen),
   `identity: {required: medium | high}`, `source: {conversation, messageIds}` (the client's ids of the messages it came

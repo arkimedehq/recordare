@@ -16,6 +16,9 @@ Riferimento inglese: [CHANGELOG.md](CHANGELOG.md).
   stata offerta in un turno è ignorata (chiesta di nuovo una settimana dopo), invece di restare aperta fino alla scadenza —
   due settimane in cui ogni altra domanda per imparare a quella persona aspettava; una ignorata in attesa del secondo
   tentativo non ne trattiene nessuna.
+- **Uscire da un luogo chiude solo la presenza lì** (D55 §5c): un impulso di presenza `left: true` con un `place` chiude
+  la presenza della persona (o di qualcuno) in quel luogo, non più tutte le sue presenze — vista uscire dalla cucina,
+  resta presente in soggiorno; senza `place` le chiude ancora tutte.
 
 ### Aggiunto
 - `remember {replaces}`: l'id della nota che una correzione o un aggiornamento sostituisce — ritirata invece di restarle
